@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KADY BEAUTY & SPA | Institut de Beauté & Bien-être</title>
+    <meta name="description" content="KADY BEAUTY & SPA : Soins du visage, massages, gommages, cils, sourcils, manucure, pédicure et soins corps. Réservation directe sur WhatsApp.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        plum: {
+                            DEFAULT: '#3B0D22',
+                            light: '#5E1B3A',
+                            muted: '#7A3B58'
+                        },
+                        rose: {
+                            blush: '#FDF2F6',
+                            soft: '#FCE7F0',
+                            petal: '#F9D5E5',
+                            vibrant: '#DB2777',
+                            deep: '#BE185D',
+                            glow: '#FF85B3'
+                        },
+                        rosegold: {
+                            light: '#F7D9C4',
+                            DEFAULT: '#E5B887',
+                            dark: '#C58F5D'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDF2F6;
+            color: #3B0D22;
+            overflow-x: hidden;
+        }
+        .rose-btn-gradient {
+            background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);
+        }
+        .hero-brand-gradient {
+            background: linear-gradient(135deg, #FF85B3 0%, #FFD6E7 50%, #FFFFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 6px 24px rgba(59, 13, 34, 0.65));
+        }
+        .glass-rose-nav {
+            background: rgba(253, 242, 246, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        /* Animation vidéo fluide (Ken Burns continu) */
+        @keyframes spaVideoMotion {
+            0% {
+                transform: scale(1.03) translate(0px, 0px);
+            }
+            33% {
+                transform: scale(1.11) translate(-12px, -8px);
+            }
+            66% {
+                transform: scale(1.08) translate(10px, -12px);
+            }
+            100% {
+                transform: scale(1.03) translate(0px, 0px);
+            }
+        }
+        .animate-spa-video {
+            animation: spaVideoMotion 22s ease-in-out infinite;
+            will-change: transform;
+        }
+        /* Flottement doux pour boutons WhatsApp et vignettes de soins */
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        @keyframes subtleImageFloat {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-4px) scale(1.03);
+            }
+        }
+        @keyframes whatsappPulseRing {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.75;
+            }
+            70% {
+                transform: scale(1.38);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.38);
+                opacity: 0;
+            }
+        }
+        .animate-float-btn {
+            animation: gentleFloat 3.4s ease-in-out infinite;
+        }
+        .animate-float-img {
+            animation: subtleImageFloat 4.6s ease-in-out infinite;
+        }
+        .whatsapp-halo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: whatsappPulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        /* Carte visuelle flottante au survol / clic sur chaque prestation */
+        .service-row .floating-preview-card {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.96);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-row:hover .floating-preview-card,
+        .service-row.preview-open .floating-preview-card {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0px) scale(1);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-vibrant selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. BARRE DE NAVIGATION FIXE                                           -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-rose-nav border-b border-rose-petal transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo KADY BEAUTY & SPA -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full rose-btn-gradient flex items-center justify-center text-white font-serif font-bold text-xl shadow-md shadow-rose-vibrant/25 group-hover:scale-105 transition-transform">
+                        K
+                    </div>
+                    <div>
+                        <span class="block font-serif text-lg sm:text-xl font-bold tracking-wider text-plum uppercase leading-none">
+                            KADY BEAUTY <span class="text-rose-vibrant">&</span> SPA
+                        </span>
+                        <span class="block text-[10px] uppercase tracking-[0.22em] text-plum-muted mt-1">
+                            Institut & Bien-être
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Liens de navigation (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-plum/85">
+                    <a href="#accueil" class="hover:text-rose-vibrant transition-colors py-2">Accueil</a>
+                    <a href="#services" class="hover:text-rose-vibrant transition-colors py-2">Services</a>
+                    <a href="#tarifs" class="hover:text-rose-vibrant transition-colors py-2">Grille Tarifaire</a>
+                    <a href="#contact" class="hover:text-rose-vibrant transition-colors py-2">Contact</a>
+                </nav>
+
+                <!-- Bouton Action Rapide WhatsApp + Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20prendre%20rendez-vous." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="animate-float-btn inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full rose-btn-gradient text-white font-semibold text-xs sm:text-sm shadow-lg shadow-rose-vibrant/30 hover:brightness-110 active:scale-95 transition-all">
+                        <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                        <span>Réserver</span>
+                    </a>
+
+                    <!-- Bouton Menu Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-xl text-plum hover:bg-rose-soft transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Déroulant Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-rose-blush border-b border-rose-petal px-4 pt-2 pb-6 space-y-2">
+            <a href="#accueil" class="mobile-link block px-4 py-3 rounded-xl text-plum hover:bg-rose-soft hover:text-rose-vibrant font-semibold">Accueil</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-plum hover:bg-rose-soft hover:text-rose-vibrant font-semibold">Services</a>
+            <a href="#tarifs" class="mobile-link block px-4 py-3 rounded-xl text-plum hover:bg-rose-soft hover:text-rose-vibrant font-semibold">Grille Tarifaire</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-plum hover:bg-rose-soft hover:text-rose-vibrant font-semibold">Contact & Adresse</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SECTION HERO : FOND VIDÉO FLOTTANT SOIN DU VISAGE & TITRE ROSE     -->
+    <!-- ===================================================================== -->
+    <section id="accueil" class="relative min-h-[90vh] flex items-center pt-24 pb-16 bg-plum text-white overflow-hidden">
+        
+        <!-- Arrière-plan effet vidéo flottante : jeune femme recevant un soin du visage avec vapeur douce -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1920&q=85" 
+                 onerror="this.src='https://placehold.co/1920x1080/4A102A/FFC2D9?text=KADY+BEAUTY+%26+SPA'"
+                 alt="Jeune femme allongée recevant un soin du visage avec vapeur douce" 
+                 class="w-full h-full object-cover object-center opacity-60 animate-spa-video">
+            
+            <!-- Canvas vapeur douce et particules rose doré flottantes -->
+            <canvas id="spa-video-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+            <!-- Voile dégradé rose prune velouté -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#2D0819]/92 via-[#4A102A]/78 to-[#6D1A3E]/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#2D0819]/85 via-transparent to-[#2D0819]/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                
+                <!-- Titre principal contrasté -->
+                <h1 class="mb-6">
+                    <span class="block font-serif italic text-xl sm:text-2xl lg:text-3xl font-medium text-[#FDE68A] tracking-wide mb-2 drop-shadow">
+                        Révélez votre éclat naturel chez
+                    </span>
+                    <span class="block font-serif text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-wider leading-[1.08] hero-brand-gradient">
+                        KADY BEAUTY & SPA
+                    </span>
+                </h1>
+
+                <!-- Sous-titre élégant sans mention d'adresse -->
+                <p class="text-base sm:text-lg text-rose-blush/90 font-light leading-relaxed mb-8 max-w-2xl">
+                    Votre sanctuaire féminin dédié à la beauté, la détente et l'esthétique avancée. Soins du visage sur-mesure, massages relaxants, beauté du regard, manucure-pédicure et soins minceur.
+                </p>
+
+                <!-- Boutons d'action -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+                    <a href="#services" 
+                       class="animate-float-btn inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full rose-btn-gradient text-white font-bold text-base shadow-xl shadow-rose-vibrant/40 hover:brightness-110 active:scale-95 transition-all">
+                        <span>Découvrir nos services</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    
+                    <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20r%C3%A9server%20un%20soin." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 border border-rose-petal/40 text-white font-semibold text-base backdrop-blur-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl text-[#25D366]"></i>
+                        <span>Réserver sur WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Repères rapides (sans adresse) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-rose-petal/25 text-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-vibrant/25 border border-rose-glow/40 flex items-center justify-center text-rose-glow shrink-0">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-rose-petal/75 text-xs">Ouvert tous les jours</p>
+                            <p class="font-semibold text-white">08h00 – 20h00</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-vibrant/25 border border-rose-glow/40 flex items-center justify-center text-rose-glow shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <p class="text-rose-petal/75 text-xs">Rendez-vous rapide</p>
+                            <p class="font-semibold text-white">+228 98 07 32 71</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-vibrant/25 border border-rose-glow/40 flex items-center justify-center text-rose-glow shrink-0">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <div>
+                            <p class="text-rose-petal/75 text-xs">Prestations beauté</p>
+                            <p class="font-semibold text-white">Dès 3 000 FCFA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2B. SECTION NOS SERVICES (SANS PRIX, AVEC IMAGES FLOTTANTES)          -->
+    <!-- ===================================================================== -->
+    <section id="services" class="py-20 sm:py-24 bg-rose-blush border-b border-rose-petal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- En-tête de section -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-rose-vibrant">Nos Prestations</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum mt-2 mb-4">
+                    L'Excellence de Nos Services
+                </h2>
+                <p class="text-plum-muted text-sm sm:text-base leading-relaxed">
+                    Découvrez nos six univers de beauté et de bien-être pensés pour sublimer votre peau, votre regard et votre silhouette dans une atmosphère douce et apaisante.
+                </p>
+            </div>
+
+            <!-- Grille des 6 Univers de Services (strictement sans prix) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1 : Soins du Visage & Peeling -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-rose-vibrant/10 border border-rose-petal transition-all duration-300 flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-plum">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85" 
+                             onerror="this.src='https://placehold.co/800x600/FCE7F0/3B0D22?text=Soins+du+Visage'"
+                             alt="Soins du Visage et Peeling chez KADY BEAUTY & SPA" 
+                             class="w-full h-full object-cover animate-float-img group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/90 text-plum text-xs font-bold shadow-sm backdrop-blur-sm">
+                            <i class="fa-solid fa-sparkles text-rose-vibrant mr-1.5"></i> Éclat & Pureté
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-plum mb-2">Soins du Visage & Peeling</h3>
+                            <p class="text-sm text-plum-muted leading-relaxed mb-4">
+                                Des protocoles sur-mesure pour nettoyer en profondeur, unifier le teint et raviver la jeunesse naturelle de votre peau.
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-plum/90">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Soins clarifiant, anti-acné & anti-âge</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Dermaplaning & Microneedling</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Peeling chimique & peeling aux algues</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rose-petal flex items-center gap-2.5">
+                            <button type="button" onclick="goToCategory('visage')" 
+                                    class="flex-1 py-2.5 px-4 rounded-full bg-rose-soft hover:bg-rose-petal/70 text-plum font-bold text-xs transition-all">
+                                Voir les tarifs
+                            </button>
+                            <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20des%20informations%20sur%20vos%20Soins%20du%20Visage%20%26%20Peeling." 
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Demander sur WhatsApp"
+                               class="animate-float-btn w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-md shrink-0 transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 2 : Massages & Gommage Corporel -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-rose-vibrant/10 border border-rose-petal transition-all duration-300 flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-plum">
+                        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=85" 
+                             onerror="this.src='https://placehold.co/800x600/FCE7F0/3B0D22?text=Massages+%26+Gommage'"
+                             alt="Massages et Gommage Corporel chez KADY BEAUTY & SPA" 
+                             class="w-full h-full object-cover animate-float-img group-hover:scale-105 transition-transform duration-700" style="animation-delay: 0.4s;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/90 text-plum text-xs font-bold shadow-sm backdrop-blur-sm">
+                            <i class="fa-solid fa-spa text-rose-vibrant mr-1.5"></i> Détente & Spa
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-plum mb-2">Massages & Gommage Corporel</h3>
+                            <p class="text-sm text-plum-muted leading-relaxed mb-4">
+                                Offrez à votre corps une parenthèse de lâcher-prise absolu pour libérer les tensions et retrouver une peau douce et satinée.
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-plum/90">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Massage relaxant & massage tonifiant</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Massage aux pierres chaudes</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Gommage clarifiant, éclaircissant & sauna</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rose-petal flex items-center gap-2.5">
+                            <button type="button" onclick="goToCategory('massage')" 
+                                    class="flex-1 py-2.5 px-4 rounded-full bg-rose-soft hover:bg-rose-petal/70 text-plum font-bold text-xs transition-all">
+                                Voir les tarifs
+                            </button>
+                            <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20des%20informations%20sur%20vos%20Massages%20%26%20Gommages." 
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Demander sur WhatsApp"
+                               class="animate-float-btn w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-md shrink-0 transition-all" style="animation-delay: 0.4s;">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 3 : Micropigmentation Sourcils & Lèvres -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-rose-vibrant/10 border border-rose-petal transition-all duration-300 flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-plum">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=85" 
+                             onerror="this.src='https://placehold.co/800x600/FCE7F0/3B0D22?text=Micropigmentation'"
+                             alt="Micropigmentation Sourcils et Lèvres chez KADY BEAUTY & SPA" 
+                             class="w-full h-full object-cover animate-float-img group-hover:scale-105 transition-transform duration-700" style="animation-delay: 0.8s;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/90 text-plum text-xs font-bold shadow-sm backdrop-blur-sm">
+                            <i class="fa-solid fa-eye text-rose-vibrant mr-1.5"></i> Maquillage Semi-Permanent
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-plum mb-2">Micropigmentation Sourcils & Lèvres</h3>
+                            <p class="text-sm text-plum-muted leading-relaxed mb-4">
+                                Redessinez l'harmonie de votre visage avec des techniques de haute précision pour un résultat naturel et durable.
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-plum/90">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Microshading ombré & Microblading poil à poil</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Technique combinée & retouches sourcils</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Candy lips & retouche pigmentation lèvres</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rose-petal flex items-center gap-2.5">
+                            <button type="button" onclick="goToCategory('micropigmentation')" 
+                                    class="flex-1 py-2.5 px-4 rounded-full bg-rose-soft hover:bg-rose-petal/70 text-plum font-bold text-xs transition-all">
+                                Voir les tarifs
+                            </button>
+                            <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20des%20informations%20sur%20la%20Micropigmentation%20Sourcils%20%26%20L%C3%A8vres." 
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Demander sur WhatsApp"
+                               class="animate-float-btn w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-md shrink-0 transition-all" style="animation-delay: 0.8s;">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 4 : Extensions de Cils & Beauté du Regard -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-rose-vibrant/10 border border-rose-petal transition-all duration-300 flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-plum">
+                        <img src="https://images.unsplash.com/photo-1588514912908-8f5891714f8d?auto=format&fit=crop&w=900&q=85" 
+                             onerror="this.src='https://placehold.co/800x600/FCE7F0/3B0D22?text=Extensions+de+Cils+%26+Regard'"
+                             alt="Gros plan extensions de cils volume et sourcils sculptés chez KADY BEAUTY & SPA" 
+                             class="w-full h-full object-cover object-center animate-float-img group-hover:scale-105 transition-transform duration-700" style="animation-delay: 0.2s;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/90 text-plum text-xs font-bold shadow-sm backdrop-blur-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles text-rose-vibrant mr-1.5"></i> Regard Sublimé
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-plum mb-2">Extensions de Cils & Regard</h3>
+                            <p class="text-sm text-plum-muted leading-relaxed mb-4">
+                                Intensifiez votre regard dès le réveil grâce à nos poses sur-mesure légères, soyeuses et adaptées à la forme de vos yeux.
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-plum/90">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Pose Classic cil à cil naturel</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Pose Hybrid & Pose Volume</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Pose Méga Volume glamour intense</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rose-petal flex items-center gap-2.5">
+                            <button type="button" onclick="goToCategory('cils')" 
+                                    class="flex-1 py-2.5 px-4 rounded-full bg-rose-soft hover:bg-rose-petal/70 text-plum font-bold text-xs transition-all">
+                                Voir les tarifs
+                            </button>
+                            <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20des%20informations%20sur%20les%20Extensions%20de%20Cils." 
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Demander sur WhatsApp"
+                               class="animate-float-btn w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-md shrink-0 transition-all" style="animation-delay: 0.2s;">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 5 : Manucure, Pédicure & Épilation -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-rose-vibrant/10 border border-rose-petal transition-all duration-300 flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-plum">
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=85" 
+                             onerror="this.src='https://placehold.co/800x600/FCE7F0/3B0D22?text=Manucure+%26+Pedicure'"
+                             alt="Manucure, Pédicure et Épilation chez KADY BEAUTY & SPA" 
+                             class="w-full h-full object-cover animate-float-img group-hover:scale-105 transition-transform duration-700" style="animation-delay: 0.6s;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/90 text-plum text-xs font-bold shadow-sm backdrop-blur-sm">
+                            <i class="fa-solid fa-hand-sparkles text-rose-vibrant mr-1.5"></i> Mains, Pieds & Douceur
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-plum mb-2">Manucure, Pédicure & Épilation</h3>
+                            <p class="text-sm text-plum-muted leading-relaxed mb-4">
+                                Des soins complets pour des mains soignées, des pieds parfaitement hydratés et une peau nette tout en douceur.
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-plum/90">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Soin manucure & beauté des ongles</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Pédicure spa femme & pédicure homme</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Épilation douce à la cire (aisselles, jambes, bikini)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rose-petal flex items-center gap-2.5">
+                            <button type="button" onclick="goToCategory('pedicure')" 
+                                    class="flex-1 py-2.5 px-4 rounded-full bg-rose-soft hover:bg-rose-petal/70 text-plum font-bold text-xs transition-all">
+                                Voir les tarifs
+                            </button>
+                            <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20des%20informations%20sur%20la%20Manucure%2C%20P%C3%A9dicure%20%26%20%C3%89pilation." 
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Demander sur WhatsApp"
+                               class="animate-float-btn w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-md shrink-0 transition-all" style="animation-delay: 0.6s;">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 6 : Remodelage Corps & Soins Esthétiques Avancés -->
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-rose-vibrant/10 border border-rose-petal transition-all duration-300 flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-plum">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85" 
+                             onerror="this.src='https://placehold.co/800x600/FCE7F0/3B0D22?text=Remodelage+%26+Sourire'"
+                             alt="Remodelage Corps et Soins Esthétiques Avancés chez KADY BEAUTY & SPA" 
+                             class="w-full h-full object-cover animate-float-img group-hover:scale-105 transition-transform duration-700" style="animation-delay: 1s;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/90 text-plum text-xs font-bold shadow-sm backdrop-blur-sm">
+                            <i class="fa-solid fa-gem text-rose-vibrant mr-1.5"></i> Silhouette & Sourire
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-plum mb-2">Remodelage & Soins Avancés</h3>
+                            <p class="text-sm text-plum-muted leading-relaxed mb-4">
+                                Sculptez votre silhouette sans chirurgie et illuminez votre sourire grâce à nos soins esthétiques spécialisés.
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-plum/90">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Lifting colombien, lipocavitation & maderotherapy</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Blanchiment dentaire & détartrage</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-rose-soft text-rose-vibrant flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                                    <span>Séance detox purifiante</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rose-petal flex items-center gap-2.5">
+                            <button type="button" onclick="goToCategory('autres')" 
+                                    class="flex-1 py-2.5 px-4 rounded-full bg-rose-soft hover:bg-rose-petal/70 text-plum font-bold text-xs transition-all">
+                                Voir les tarifs
+                            </button>
+                            <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20des%20informations%20sur%20le%20Remodelage%20Corps%20%26%20Soins%20Avanc%C3%A9s." 
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Demander sur WhatsApp"
+                               class="animate-float-btn w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-md shrink-0 transition-all" style="animation-delay: 1s;">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. GRILLE TARIFAIRE INTERACTIVE (100 % FONCTIONNELLE)                 -->
+    <!-- ===================================================================== -->
+    <section id="tarifs" class="py-20 sm:py-24 bg-rose-soft border-b border-rose-petal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- En-tête Grille Tarifaire -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-rose-vibrant">Carte des Soins</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum mt-2 mb-4">
+                    Grille Tarifaire Officielle
+                </h2>
+                <p class="text-plum-muted text-sm sm:text-base">
+                    Filtrez par catégorie, touchez un soin pour admirer son aperçu visuel flottant, et réservez directement sur WhatsApp.
+                </p>
+            </div>
+
+            <!-- Barre de Recherche Instantanée + Réinitialisation -->
+            <div class="mb-8 space-y-5">
+                <div class="max-w-lg mx-auto relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 text-plum-muted/60 pointer-events-none"></i>
+                    <input type="text" id="service-search" placeholder="Rechercher un soin (ex: massage, cils, visage, pédicure...)" 
+                           class="w-full pl-11 pr-24 py-3.5 rounded-full bg-white border border-rose-petal text-sm text-plum focus:outline-none focus:border-rose-vibrant shadow-sm">
+                    <button type="button" id="reset-search-btn" onclick="resetFilters()" 
+                            class="hidden absolute right-2.5 px-3.5 py-1.5 rounded-full bg-rose-soft hover:bg-rose-petal text-plum text-xs font-semibold transition-colors">
+                        Effacer
+                    </button>
+                </div>
+
+                <!-- Onglets de Filtrage par Catégorie (avec délégation d'événements) -->
+                <div id="category-tabs" class="flex items-center sm:justify-center flex-nowrap sm:flex-wrap gap-2 overflow-x-auto hide-scrollbar pb-2">
+                    <button type="button" data-category="all" class="cat-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all rose-btn-gradient text-white shadow-md shadow-rose-vibrant/20">
+                        Tous les soins (35)
+                    </button>
+                    <button type="button" data-category="visage" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Soin de visage
+                    </button>
+                    <button type="button" data-category="gommage" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Gommage & Sauna
+                    </button>
+                    <button type="button" data-category="massage" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Massage
+                    </button>
+                    <button type="button" data-category="micropigmentation" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Micropigmentation
+                    </button>
+                    <button type="button" data-category="cils" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Extension de cils
+                    </button>
+                    <button type="button" data-category="epilation" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Épilation
+                    </button>
+                    <button type="button" data-category="pedicure" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Pédicure / Manucure
+                    </button>
+                    <button type="button" data-category="autres" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal">
+                        Peeling & Autres soins
+                    </button>
+                </div>
+            </div>
+
+            <!-- Compteur de résultats affichés -->
+            <div class="flex items-center justify-between max-w-5xl mx-auto mb-4 px-2 text-xs text-plum-muted">
+                <span id="results-counter">Affichage des 35 soins disponibles</span>
+                <span class="hidden sm:inline"><i class="fa-solid fa-hand-pointer text-rose-vibrant mr-1"></i> Touchez un soin pour voir l'aperçu détaillé</span>
+            </div>
+
+            <!-- Conteneur des Prestations (Généré dynamiquement et immédiatement au chargement) -->
+            <div id="services-container" class="max-w-5xl mx-auto space-y-8">
+                <!-- Injecté par JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECTION CONTACT, HORAIRES & LOCALISATION                           -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-rose-blush">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-rose-vibrant">Rendez-vous & Accès</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-plum mt-2 mb-4">
+                    Contact, Horaires & Localisation
+                </h2>
+                <p class="text-plum-muted text-sm sm:text-base">
+                    Contactez-nous directement sur WhatsApp ou retrouvez notre institut à Adétikopé grâce au lien Google Maps ci-dessous.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Informations de contact -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-rose-petal flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <!-- Téléphones & WhatsApp -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-soft border border-rose-petal flex items-center justify-center text-rose-vibrant shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-plum">WhatsApp & Téléphone</h3>
+                                <div class="mt-1 space-y-1 text-sm">
+                                    <p>
+                                        <a href="https://wa.me/22898073271" target="_blank" rel="noopener noreferrer" class="font-bold text-plum hover:text-rose-vibrant transition-colors">
+                                            +228 98 07 32 71
+                                        </a>
+                                        <span class="text-xs text-rose-deep bg-rose-soft px-2.5 py-0.5 rounded-full ml-1 font-semibold">WhatsApp Principal</span>
+                                    </p>
+                                    <p>
+                                        <a href="tel:+22893651238" class="font-medium text-plum-muted hover:text-rose-vibrant transition-colors">
+                                            +228 93 65 12 38
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horaires -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-soft border border-rose-petal flex items-center justify-center text-rose-vibrant shrink-0">
+                                <i class="fa-regular fa-clock text-xl"></i>
+                            </div>
+                            <div class="w-full">
+                                <h3 class="font-serif text-xl font-bold text-plum">Horaires d'ouverture</h3>
+                                <div class="mt-2 space-y-1.5 text-sm">
+                                    <div class="flex justify-between text-plum border-b border-rose-petal pb-1">
+                                        <span>Lundi – Samedi</span>
+                                        <span class="font-semibold">08h00 – 20h00</span>
+                                    </div>
+                                    <div class="flex justify-between text-plum">
+                                        <span>Dimanche</span>
+                                        <span class="font-semibold">10h00 – 19h00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Adresse complète -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-soft border border-rose-petal flex items-center justify-center text-rose-vibrant shrink-0">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-plum">Adresse de l'institut</h3>
+                                <p class="text-sm text-plum-muted mt-1 leading-relaxed">
+                                    Adétikopé, derrière la FUCEC sur le bloc de Moov Africa<br>
+                                    Lomé, Togo
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton Itinéraire Google Maps -->
+                    <div class="pt-4">
+                        <a href="https://maps.app.goo.gl/Dbkh2aQQUPmPwVFF6?g_st=ac" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl rose-btn-gradient text-white font-bold text-sm hover:brightness-110 transition-all shadow-md shadow-rose-vibrant/25">
+                            <i class="fa-solid fa-diamond-turn-right text-lg"></i>
+                            <span>Ouvrir l'itinéraire sur Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carte Google Maps Intégrée -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-sm border border-rose-petal bg-white flex flex-col min-h-[380px]">
+                    <iframe 
+                        title="Carte localisation KADY BEAUTY & SPA Adétikopé"
+                        src="https://www.google.com/maps?q=Adetikope,+Lome,+Togo&output=embed" 
+                        class="w-full h-full min-h-[320px] border-0 flex-1" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="p-4 bg-plum text-rose-blush flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                        <span><i class="fa-solid fa-map-pin text-rose-glow mr-1.5"></i> Adétikopé, derrière la FUCEC sur le bloc de Moov Africa</span>
+                        <a href="https://maps.app.goo.gl/Dbkh2aQQUPmPwVFF6?g_st=ac" target="_blank" rel="noopener noreferrer" class="text-rose-glow font-semibold underline hover:text-white">
+                            Voir le point GPS exact →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. PIED DE PAGE (FOOTER)                                              -->
+    <!-- ===================================================================== -->
+    <footer class="bg-plum text-rose-blush/80 border-t border-rose-glow/20 pt-12 pb-28 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-2xl font-bold text-white uppercase tracking-wider">KADY BEAUTY <span class="text-rose-glow">&</span> SPA</span>
+                    <p class="text-xs text-rose-petal/70 mt-1">Adétikopé, derrière la FUCEC sur le bloc de Moov Africa • Togo</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#accueil" class="hover:text-rose-glow transition-colors">Accueil</a>
+                    <a href="#services" class="hover:text-rose-glow transition-colors">Services</a>
+                    <a href="#tarifs" class="hover:text-rose-glow transition-colors">Grille Tarifaire</a>
+                    <a href="#contact" class="hover:text-rose-glow transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/22898073271" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp KADY BEAUTY & SPA" class="w-10 h-10 rounded-full bg-white/10 hover:bg-rose-vibrant flex items-center justify-center text-white transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </a>
+                    <a href="https://maps.app.goo.gl/Dbkh2aQQUPmPwVFF6?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Google Maps KADY BEAUTY & SPA" class="w-10 h-10 rounded-full bg-white/10 hover:bg-rose-vibrant flex items-center justify-center text-white transition-all">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-rose-petal/60 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>© 2026 KADY BEAUTY & SPA. Tous droits réservés.</p>
+                <p>Réservations : +228 98 07 32 71 / +228 93 65 12 38</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- BARRE DE RÉSERVATION FLOTTANTE & MODALE D'APERÇU / COMMANDE WHATSAPP  -->
+    <!-- ===================================================================== -->
+    
+    <!-- Barre flottante en bas quand au moins 1 soin est sélectionné -->
+    <div id="booking-bar" class="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-40 transform translate-y-32 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-plum text-white border border-rose-glow/50 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-4">
+            <div>
+                <p class="text-xs text-rose-petal font-medium">
+                    <span id="selected-count">0</span> soin(s) sélectionné(s)
+                </p>
+                <p class="font-serif text-lg font-bold">
+                    Total estimé : <span id="selected-total" class="text-rose-glow">0 F</span>
+                </p>
+            </div>
+            <button type="button" onclick="openBookingModal()" class="animate-float-btn px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm shadow-lg active:scale-95 transition-all whitespace-nowrap">
+                Envoyer sur WhatsApp <i class="fa-brands fa-whatsapp ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Bouton Pilule WhatsApp Flottant Permanent + Tiroir Rapide (Bas Droite) -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+        <!-- Mini tiroir flottant d'accès rapide -->
+        <div id="wa-quick-drawer" class="hidden w-72 bg-white rounded-3xl p-4 shadow-2xl border border-rose-petal text-plum transform transition-all">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-rose-petal">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="font-serif font-bold text-sm leading-tight">KADY BEAUTY & SPA</p>
+                        <p class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> En ligne • Réponse rapide
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleWaDrawer()" aria-label="Fermer le tiroir WhatsApp" class="text-plum-muted hover:text-plum p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-plum-muted mb-3 leading-relaxed">
+                Réservez votre créneau en un clic ou envoyez votre sélection de soins :
+            </p>
+            <div class="space-y-2">
+                <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20je%20souhaite%20r%C3%A9server%20un%20soin." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Message direct (+228 98 07 32 71)</span>
+                </a>
+                <button type="button" onclick="toggleWaDrawer(); openBookingModal();" 
+                        class="w-full py-2.5 px-4 rounded-xl bg-rose-soft hover:bg-rose-petal/60 text-plum font-semibold text-xs flex items-center justify-center gap-2 border border-rose-petal transition-all">
+                    <i class="fa-regular fa-calendar-check text-rose-vibrant"></i>
+                    <span>Envoyer ma sélection de soins</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bouton Pilule WhatsApp Flottant avec Halo -->
+        <button type="button" onclick="toggleWaDrawer()" 
+                aria-label="Réservation WhatsApp Flottante"
+                class="relative whatsapp-halo animate-float-btn group flex items-center gap-2.5 px-4 py-3.5 sm:px-5 sm:py-3.5 rounded-full bg-[#25D366] text-white shadow-2xl shadow-[#25D366]/45 hover:brightness-105 active:scale-95 transition-all">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="font-bold text-xs sm:text-sm tracking-wide pr-1">WhatsApp</span>
+        </button>
+    </div>
+
+    <!-- Modale d'Aperçu Flottante Détaillée d'un Soin (au clic sur la vignette/ligne) -->
+    <div id="service-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum/80 backdrop-blur-sm" onclick="if(event.target === this) closeServiceDetailModal()">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-rose-petal animate-float-img">
+            <div class="relative h-56 overflow-hidden bg-plum">
+                <img id="detail-modal-img" src="" alt="" class="w-full h-full object-cover animate-spa-video">
+                <button type="button" onclick="closeServiceDetailModal()" aria-label="Fermer l'aperçu" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-plum/80 text-white hover:bg-plum flex items-center justify-center backdrop-blur-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="detail-modal-cat" class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-plum/85 text-rose-glow text-xs font-semibold backdrop-blur-sm"></span>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <h3 id="detail-modal-title" class="font-serif text-2xl font-bold text-plum leading-tight"></h3>
+                    <span id="detail-modal-price" class="font-serif text-2xl font-bold text-rose-vibrant whitespace-nowrap"></span>
+                </div>
+                <p id="detail-modal-note" class="text-sm text-plum-muted leading-relaxed"></p>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button type="button" id="detail-modal-select-btn" class="flex-1 py-3 px-4 rounded-xl bg-rose-soft hover:bg-rose-petal text-plum font-bold text-xs sm:text-sm border border-rose-petal transition-all">
+                        + Sélectionner ce soin
+                    </button>
+                    <a id="detail-modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Réserver sur WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale de Finalisation de Réservation Multi-Soins WhatsApp -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum/80 backdrop-blur-sm" onclick="if(event.target === this) closeBookingModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-rose-petal">
+            
+            <!-- En-tête Modale -->
+            <div class="bg-plum text-white p-6 flex items-center justify-between border-b border-rose-glow/25">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-rose-glow font-semibold">KADY BEAUTY & SPA</span>
+                    <h3 class="font-serif text-2xl font-bold">Votre Réservation WhatsApp</h3>
+                </div>
+                <button type="button" onclick="closeBookingModal()" aria-label="Fermer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Corps Modale -->
+            <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+                
+                <!-- Liste des soins choisis -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-plum-muted">Soins sélectionnés</label>
+                        <button type="button" onclick="clearSelection()" class="text-xs text-rose-vibrant hover:underline font-semibold">Tout effacer</button>
+                    </div>
+                    <div id="modal-services-list" class="space-y-2 bg-rose-blush rounded-2xl p-3 border border-rose-petal max-h-40 overflow-y-auto">
+                        <!-- Injecté par JS -->
+                    </div>
+                    <div class="flex justify-between items-center mt-3 pt-2 border-t border-rose-petal">
+                        <span class="text-sm font-medium text-plum">Total estimé :</span>
+                        <span id="modal-total" class="font-serif text-xl font-bold text-rose-vibrant">0 FCFA</span>
+                    </div>
+                </div>
+
+                <!-- Informations Client -->
+                <div class="space-y-3">
+                    <div>
+                        <label for="client-name" class="block text-xs font-semibold text-plum mb-1">Votre nom ou prénom *</label>
+                        <input type="text" id="client-name" placeholder="Ex: Afi Mensah" 
+                               class="w-full px-4 py-2.5 rounded-xl bg-rose-blush border border-rose-petal text-sm text-plum focus:outline-none focus:border-rose-vibrant">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="client-date" class="block text-xs font-semibold text-plum mb-1">Date souhaitée</label>
+                            <input type="date" id="client-date" 
+                                   class="w-full px-4 py-2.5 rounded-xl bg-rose-blush border border-rose-petal text-sm text-plum focus:outline-none focus:border-rose-vibrant">
+                        </div>
+                        <div>
+                            <label for="client-time" class="block text-xs font-semibold text-plum mb-1">Heure souhaitée</label>
+                            <select id="client-time" class="w-full px-4 py-2.5 rounded-xl bg-rose-blush border border-rose-petal text-sm text-plum focus:outline-none focus:border-rose-vibrant">
+                                <option value="Dans la matinée (08h - 12h)">Matin (08h00 - 12h00)</option>
+                                <option value="Dans l'après-midi (12h - 16h)">Après-midi (12h00 - 16h00)</option>
+                                <option value="En fin de journée (16h - 20h)">Fin de journée (16h00 - 20h00)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message d'erreur sans alert() -->
+                <p id="modal-error" class="hidden text-xs text-rose-deep font-semibold bg-rose-soft px-3 py-2 rounded-lg">
+                    Veuillez indiquer votre nom avant d'envoyer la réservation.
+                </p>
+
+                <!-- Bouton Envoyer sur WhatsApp -->
+                <button type="button" onclick="sendWhatsAppBooking()" 
+                        class="w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Envoyer ma réservation sur WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIQUE JAVASCRIPT COMPLÈTE ET ROBUSTE                                -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Animation fluide façon vidéo sur la bannière d'accueil
+        function initSpaVideoCanvas() {
+            const canvas = document.getElementById('spa-video-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+
+            function resizeCanvas() {
+                if (!canvas.parentElement) return;
+                width = canvas.width = canvas.parentElement.offsetWidth;
+                height = canvas.height = canvas.parentElement.offsetHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const particles = Array.from({ length: 30 }, (_, i) => {
+                const isSteam = i % 3 === 0;
+                return {
+                    x: Math.random() * (width || 800),
+                    y: Math.random() * (height || 600),
+                    radius: isSteam ? (Math.random() * 55 + 35) : (Math.random() * 4 + 1.5),
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: -(Math.random() * 0.45 + 0.15),
+                    alpha: isSteam ? (Math.random() * 0.08 + 0.03) : (Math.random() * 0.45 + 0.15),
+                    isSteam,
+                    phase: Math.random() * Math.PI * 2
+                };
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.phase += 0.015;
+                    p.x += p.vx + Math.sin(p.phase) * 0.25;
+                    p.y += p.vy;
+
+                    if (p.y + p.radius < 0) {
+                        p.y = height + p.radius;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -p.radius) p.x = width + p.radius;
+                    if (p.x > width + p.radius) p.x = -p.radius;
+
+                    ctx.beginPath();
+                    if (p.isSteam) {
+                        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+                        grad.addColorStop(0, `rgba(255, 228, 240, ${p.alpha})`);
+                        grad.addColorStop(1, 'rgba(255, 228, 240, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = `rgba(255, 182, 213, ${p.alpha})`;
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // 2. Catalogue complet des 35 prestations exactes de KADY BEAUTY & SPA
+        const catalogData = [
+            {
+                id: "soins-visage",
+                category: "visage",
+                title: "Soin de Visage",
+                icon: "fa-sparkles",
+                items: [
+                    { id: "v1", name: "Soins du visage clarifiant", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80", note: "Nettoyage profond et éclat immédiat du teint." },
+                    { id: "v2", name: "Soins du visage anti acné", priceDisplay: "18 000 F", priceValue: 18000, image: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80", note: "Purification ciblée, vapeur douce et apaisement." },
+                    { id: "v3", name: "Soins du visage anti âge", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80", note: "Modelage liftant et hydratation intense repulpante." },
+                    { id: "v4", name: "Dermaplaning", priceDisplay: "10 000 F", priceValue: 10000, image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80", note: "Exfoliation mécanique douce pour une peau ultra lisse." },
+                    { id: "v5", name: "Micronneedling", priceDisplay: "25 000 F", priceValue: 25000, image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80", note: "Stimulation cellulaire et atténuation des imperfections." }
+                ]
+            },
+            {
+                id: "gommage-sauna",
+                category: "gommage",
+                title: "Gommage & Sauna",
+                icon: "fa-hot-tub-person",
+                items: [
+                    { id: "g1", name: "Gommage clarifiant", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80", note: "Exfoliation corporelle complète pour une peau satinée." },
+                    { id: "g2", name: "Gommage éclaircissant", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80", note: "Soin corporel illuminateur et nourrissant." },
+                    { id: "g3", name: "Sauna", priceDisplay: "5 000 F", priceValue: 5000, image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=600&q=80", note: "Bain de chaleur purifiant et détente musculaire." }
+                ]
+            },
+            {
+                id: "massage",
+                category: "massage",
+                title: "Massage",
+                icon: "fa-spa",
+                items: [
+                    { id: "m1", name: "Massage relaxant", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80", note: "Détente absolue aux huiles aromatiques apaisantes." },
+                    { id: "m2", name: "Massage tonifiant", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80", note: "Manœuvres dynamiques pour relâcher les tensions profondes." },
+                    { id: "m3", name: "Massage aux pierres chaudes", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80", note: "Chaleur volcanique douce pour une relaxation intense." }
+                ]
+            },
+            {
+                id: "micropigmentation",
+                category: "micropigmentation",
+                title: "Micropigmentation (Sourcils & Lèvres)",
+                icon: "fa-eye",
+                items: [
+                    { id: "s1", name: "Microshading ombré", priceDisplay: "30 000 F", priceValue: 30000, image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80", note: "Effet poudré naturel et harmonieux longue tenue." },
+                    { id: "s2", name: "Microblading poil à poil", priceDisplay: "40 000 F", priceValue: 40000, image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80", note: "Tracé ultra-fin imitant les poils naturels." },
+                    { id: "s3", name: "Combinaison sourcils", priceDisplay: "35 000 F", priceValue: 35000, image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80", note: "Alliance parfaite entre définition poil à poil et ombrage." },
+                    { id: "s4", name: "Retouche sourcils", priceDisplay: "20 000 / 25 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80", note: "Entretien et ravivement de la pigmentation des sourcils." },
+                    { id: "l1", name: "Candy lips", priceDisplay: "30 000 F", priceValue: 30000, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80", note: "Lèvres subtilement rosées, unifiées et gourmandes." },
+                    { id: "l2", name: "Retouche lèvres", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80", note: "Perfectionnement de la teinte des lèvres après cicatrisation." }
+                ]
+            },
+            {
+                id: "cils",
+                category: "cils",
+                title: "Extension de Cils",
+                icon: "fa-wand-magic-sparkles",
+                items: [
+                    { id: "c1", name: "Extension de cils Classic", priceDisplay: "5 000 F", priceValue: 5000, image: "https://images.unsplash.com/photo-1588514912908-8f5891714f8d?auto=format&fit=crop&w=700&q=85", note: "Pose cil à cil élégante pour un regard naturellement allongé." },
+                    { id: "c2", name: "Extension de cils volume", priceDisplay: "10 000 F", priceValue: 10000, image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=700&q=85", note: "Bouquets légers pour une frange de cils dense et soyeuse." },
+                    { id: "c3", name: "Extension de cils méga volume", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85", note: "Intensité glamour maximale et regard profond." },
+                    { id: "c4", name: "Extension de cils hybrid", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1588514912908-8f5891714f8d?auto=format&fit=crop&w=700&q=85", note: "Mélange équilibré entre pose classique et volume." }
+                ]
+            },
+            {
+                id: "epilation",
+                category: "epilation",
+                title: "Épilation",
+                icon: "fa-feather",
+                items: [
+                    { id: "e1", name: "Épilation aisselles", priceDisplay: "5 000 F", priceValue: 5000, image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80", note: "Épilation douce et rapide suivie d'un soin apaisant." },
+                    { id: "e2", name: "Épilation demi-jambes à la cire", priceDisplay: "10 000 F", priceValue: 10000, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80", note: "Peau douce et nette durablement grâce à notre cire tiède." },
+                    { id: "e3", name: "Épilation bikini", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80", note: "Soin précis dans le respect total de votre confort." }
+                ]
+            },
+            {
+                id: "pedicure-manucure",
+                category: "pedicure",
+                title: "Pédicure / Manucure",
+                icon: "fa-hand-sparkles",
+                items: [
+                    { id: "pm1", name: "Pédicure femme", priceDisplay: "7 000 / 10 000 F", priceValue: 7000, image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80", note: "Bain relaxant, soin des talons et mise en beauté des ongles." },
+                    { id: "pm2", name: "Pédicure homme", priceDisplay: "10 000 / 12 000 F", priceValue: 10000, image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80", note: "Soin complet des pieds, gommage et hydratation." },
+                    { id: "pm3", name: "Manucure", priceDisplay: "3 000 F", priceValue: 3000, image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80", note: "Limage soigné, cuticules et finition brillante." }
+                ]
+            },
+            {
+                id: "peeling-autres",
+                category: "autres",
+                title: "Peeling & Autres Soins",
+                icon: "fa-gem",
+                items: [
+                    { id: "p1", name: "Peeling chimique", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=600&q=80", note: "Renouvellement cutané et unification du grain de peau." },
+                    { id: "p2", name: "Peeling aux algues", priceDisplay: "25 000 F", priceValue: 25000, image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80", note: "Soin régénérant naturel riche en minéraux marins." },
+                    { id: "a1", name: "Lipocavitation", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80", note: "Technique minceur par ultrasons pour affiner la silhouette." },
+                    { id: "a2", name: "Maderotherapy", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80", note: "Massage remodelant aux instruments en bois naturel." },
+                    { id: "a3", name: "Lifting colombien", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80", note: "Soin galbant et tonifiant non invasif par ventouses." },
+                    { id: "a4", name: "Blanchiment dentaire", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80", note: "Éclaircissement esthétique pour un sourire éclatant." },
+                    { id: "a5", name: "Détartrage", priceDisplay: "25 000 F", priceValue: 25000, image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80", note: "Soin d'hygiène et de propreté bucco-dentaire." },
+                    { id: "a6", name: "Detox", priceDisplay: "7 000 F", priceValue: 7000, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80", note: "Séance purifiante pour éliminer les toxines et revitaliser." }
+                ]
+            }
+        ];
+
+        // État global de l'application
+        let selectedServices = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // Normalisation des accents pour la recherche
+        function normalizeText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function formatFCFA(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " F";
+        }
+
+        // Rendu complet de la grille tarifaire
+        function renderCatalog() {
+            const container = document.getElementById('services-container');
+            const counterEl = document.getElementById('results-counter');
+            const resetBtn = document.getElementById('reset-search-btn');
+            if (!container) return;
+
+            if (resetBtn) {
+                if (searchQuery.trim().length > 0) {
+                    resetBtn.classList.remove('hidden');
+                } else {
+                    resetBtn.classList.add('hidden');
+                }
+            }
+
+            container.innerHTML = '';
+            let totalVisibleItems = 0;
+            const normalizedQuery = normalizeText(searchQuery.trim());
+
+            catalogData.forEach(group => {
+                if (activeCategory !== 'all' && group.category !== activeCategory) {
+                    return;
+                }
+
+                const filteredItems = group.items.filter(item => {
+                    if (!normalizedQuery) return true;
+                    return normalizeText(item.name).includes(normalizedQuery) ||
+                           normalizeText(item.note).includes(normalizedQuery) ||
+                           normalizeText(group.title).includes(normalizedQuery);
+                });
+
+                if (filteredItems.length === 0) return;
+                totalVisibleItems += filteredItems.length;
+
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-rose-petal';
+
+                const itemsHTML = filteredItems.map((item, idx) => {
+                    const isSelected = selectedServices.some(s => s.id === item.id);
+                    const directWhatsAppUrl = `https://wa.me/22898073271?text=${encodeURIComponent(`Bonjour KADY BEAUTY & SPA, je souhaite réserver : ${item.name} (${item.priceDisplay}).`)}`;
+                    const floatDelay = (idx % 4) * 0.4;
+
+                    return `
+                        <div data-service-id="${item.id}" class="service-row relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 border-b border-rose-petal/60 last:border-b-0 hover:bg-rose-blush/80 px-3 rounded-2xl transition-all cursor-pointer">
+                            
+                            <!-- Carte d'aperçu visuelle flottante au survol (Desktop) -->
+                            <div class="floating-preview-card hidden md:block pointer-events-none absolute z-30 left-16 -top-44 w-64 bg-white rounded-2xl p-2.5 shadow-2xl border border-rose-petal">
+                                <div class="relative h-28 rounded-xl overflow-hidden mb-2 bg-plum">
+                                    <img src="${item.image}" 
+                                         onerror="this.src='https://placehold.co/400x260/FCE7F0/3B0D22?text=${encodeURIComponent(item.name)}'"
+                                         alt="${item.name}" 
+                                         class="w-full h-full object-cover animate-spa-video">
+                                    <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-plum/90 text-rose-glow text-[11px] font-bold">
+                                        ${item.priceDisplay}
+                                    </span>
+                                </div>
+                                <p class="font-serif font-bold text-plum text-sm leading-tight">${item.name}</p>
+                                <p class="text-[11px] text-plum-muted mt-0.5 line-clamp-2">${item.note}</p>
+                            </div>
+
+                            <!-- Vignette flottante + Nom & Tarif -->
+                            <div class="flex items-center justify-between sm:justify-start gap-3.5 flex-1">
+                                <div class="flex items-center gap-3.5">
+                                    <div style="animation-delay: ${floatDelay}s" class="animate-float-img relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-rose-petal shadow-md shadow-rose-vibrant/15 shrink-0 bg-rose-soft">
+                                        <img src="${item.image}" 
+                                             onerror="this.src='https://placehold.co/200x200/FCE7F0/3B0D22?text=SPA'"
+                                             alt="${item.name}" 
+                                             class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <span class="block font-semibold text-plum text-sm sm:text-base">${item.name}</span>
+                                        <span class="block text-[11px] text-plum-muted mt-0.5">${item.note}</span>
+                                    </div>
+                                </div>
+                                <span class="font-serif text-lg sm:text-xl font-bold text-rose-vibrant whitespace-nowrap ml-2">${item.priceDisplay}</span>
+                            </div>
+
+                            <!-- Boutons Sélection + WhatsApp Flottant -->
+                            <div class="flex items-center gap-2 self-end sm:self-center row-actions">
+                                <button type="button" data-action="toggle-select" data-id="${item.id}" 
+                                        class="px-3.5 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                                            isSelected 
+                                            ? 'bg-plum text-rose-petal border border-plum' 
+                                            : 'bg-rose-soft text-plum hover:bg-rose-petal/60 border border-rose-petal'
+                                        }">
+                                    <i class="fa-solid ${isSelected ? 'fa-check' : 'fa-plus'} pointer-events-none"></i>
+                                    <span class="pointer-events-none">${isSelected ? 'Ajouté' : 'Sélectionner'}</span>
+                                </button>
+
+                                <a href="${directWhatsAppUrl}" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   style="animation-delay: ${floatDelay}s"
+                                   title="Réserver directement ce soin sur WhatsApp"
+                                   class="animate-float-btn px-4 py-2 rounded-full rose-btn-gradient text-white font-bold text-xs shadow-md shadow-rose-vibrant/25 hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>Réserver</span>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                sectionEl.innerHTML = `
+                    <div class="flex items-center justify-between pb-4 mb-2 border-b-2 border-rose-petal">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full rose-btn-gradient text-white flex items-center justify-center shadow-sm">
+                                <i class="fa-solid ${group.icon}"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-plum">${group.title}</h3>
+                        </div>
+                        <span class="text-xs font-semibold text-plum-muted bg-rose-blush px-3 py-1 rounded-full border border-rose-petal">
+                            ${filteredItems.length} soin${filteredItems.length > 1 ? 's' : ''}
+                        </span>
+                    </div>
+                    <div class="divide-y divide-rose-petal/40">
+                        ${itemsHTML}
+                    </div>
+                `;
+
+                container.appendChild(sectionEl);
+            });
+
+            if (counterEl) {
+                counterEl.textContent = totalVisibleItems > 0
+                    ? `Affichage de ${totalVisibleItems} soin${totalVisibleItems > 1 ? 's' : ''}`
+                    : 'Aucun soin trouvé';
+            }
+
+            if (totalVisibleItems === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4 bg-white rounded-3xl border border-rose-petal">
+                        <p class="text-plum-muted text-base">Aucun soin ne correspond à votre recherche « ${searchQuery} ».</p>
+                        <button type="button" onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-full rose-btn-gradient text-white text-sm font-semibold shadow-md">
+                            Afficher tous les soins
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function findServiceWithCategoryById(id) {
+            for (const group of catalogData) {
+                const found = group.items.find(item => item.id === id);
+                if (found) return { service: found, categoryTitle: group.title };
+            }
+            return null;
+        }
+
+        function toggleService(id) {
+            const index = selectedServices.findIndex(s => s.id === id);
+            if (index > -1) {
+                selectedServices.splice(index, 1);
+            } else {
+                const found = findServiceWithCategoryById(id);
+                if (found) selectedServices.push(found.service);
+            }
+            updateBookingUI();
+            renderCatalog();
+        }
+
+        function updateBookingUI() {
+            const bar = document.getElementById('booking-bar');
+            const countEl = document.getElementById('selected-count');
+            const totalEl = document.getElementById('selected-total');
+
+            const total = selectedServices.reduce((sum, item) => sum + item.priceValue, 0);
+
+            if (countEl) countEl.textContent = selectedServices.length;
+            if (totalEl) totalEl.textContent = formatFCFA(total);
+
+            if (bar) {
+                if (selectedServices.length > 0) {
+                    bar.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+                } else {
+                    bar.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+                }
+            }
+
+            const modalList = document.getElementById('modal-services-list');
+            const modalTotal = document.getElementById('modal-total');
+
+            if (modalList) {
+                if (selectedServices.length === 0) {
+                    modalList.innerHTML = `<p class="text-xs text-plum-muted italic py-2">Aucun soin sélectionné. Choisissez vos prestations dans la grille tarifaire.</p>`;
+                } else {
+                    modalList.innerHTML = selectedServices.map(item => `
+                        <div class="flex items-center justify-between text-xs sm:text-sm bg-white px-3 py-2 rounded-xl border border-rose-petal">
+                            <span class="font-medium text-plum">${item.name}</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-rose-vibrant">${item.priceDisplay}</span>
+                                <button type="button" onclick="toggleService('${item.id}')" class="text-plum-muted hover:text-rose-deep" title="Retirer">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+            if (modalTotal) {
+                modalTotal.textContent = formatFCFA(total) + "CFA";
+            }
+        }
+
+        // Modale d'aperçu visuel flottant au clic sur un soin
+        function openServiceDetailModal(id) {
+            const found = findServiceWithCategoryById(id);
+            if (!found) return;
+            const { service, categoryTitle } = found;
+
+            const modal = document.getElementById('service-detail-modal');
+            const imgEl = document.getElementById('detail-modal-img');
+            const catEl = document.getElementById('detail-modal-cat');
+            const titleEl = document.getElementById('detail-modal-title');
+            const priceEl = document.getElementById('detail-modal-price');
+            const noteEl = document.getElementById('detail-modal-note');
+            const selectBtn = document.getElementById('detail-modal-select-btn');
+            const waBtn = document.getElementById('detail-modal-wa-btn');
+
+            imgEl.src = service.image;
+            imgEl.alt = service.name;
+            catEl.textContent = categoryTitle;
+            titleEl.textContent = service.name;
+            priceEl.textContent = service.priceDisplay;
+            noteEl.textContent = service.note;
+
+            const isSelected = selectedServices.some(s => s.id === service.id);
+            selectBtn.textContent = isSelected ? '✓ Déjà sélectionné' : '+ Sélectionner ce soin';
+            selectBtn.onclick = () => {
+                toggleService(service.id);
+                closeServiceDetailModal();
+            };
+
+            waBtn.href = `https://wa.me/22898073271?text=${encodeURIComponent(`Bonjour KADY BEAUTY & SPA, je souhaite réserver : ${service.name} (${service.priceDisplay}).`)}`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeServiceDetailModal() {
+            const modal = document.getElementById('service-detail-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openBookingModal() {
+            updateBookingUI();
+            const modal = document.getElementById('booking-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            const err = document.getElementById('modal-error');
+            if (err) err.classList.add('hidden');
+        }
+
+        function clearSelection() {
+            selectedServices = [];
+            updateBookingUI();
+            renderCatalog();
+            closeBookingModal();
+        }
+
+        function sendWhatsAppBooking() {
+            const nameInput = document.getElementById('client-name').value.trim();
+            const dateInput = document.getElementById('client-date').value;
+            const timeInput = document.getElementById('client-time').value;
+            const errorEl = document.getElementById('modal-error');
+
+            if (!nameInput) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            const total = selectedServices.reduce((sum, item) => sum + item.priceValue, 0);
+            const servicesLines = selectedServices.length > 0
+                ? selectedServices.map(s => `• ${s.name} (${s.priceDisplay})`).join('\n')
+                : '• Renseignement / Prise de rendez-vous';
+
+            let message = `Bonjour *KADY BEAUTY & SPA*,\n\nJe souhaite réserver un rendez-vous :\n`;
+            message += `👤 *Nom :* ${nameInput}\n`;
+            if (dateInput) message += `📅 *Date :* ${dateInput}\n`;
+            message += `⏰ *Créneau :* ${timeInput}\n\n`;
+            message += `✨ *Prestations choisies :*\n${servicesLines}\n\n`;
+            if (total > 0) {
+                message += `💰 *Total estimé :* ${formatFCFA(total)}CFA`;
+            }
+
+            const whatsappUrl = `https://wa.me/22898073271?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function filterServices(cat) {
+            activeCategory = cat || 'all';
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.category === activeCategory) {
+                    btn.className = 'cat-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all rose-btn-gradient text-white shadow-md shadow-rose-vibrant/20';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-plum hover:bg-rose-blush border border-rose-petal';
+                }
+            });
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            const searchInput = document.getElementById('service-search');
+            if (searchInput) searchInput.value = '';
+            filterServices('all');
+        }
+
+        function goToCategory(cat) {
+            searchQuery = '';
+            const searchInput = document.getElementById('service-search');
+            if (searchInput) searchInput.value = '';
+            filterServices(cat);
+            const tarifsSection = document.getElementById('tarifs');
+            if (tarifsSection) {
+                tarifsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function toggleWaDrawer() {
+            const drawer = document.getElementById('wa-quick-drawer');
+            if (drawer) {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        // Initialisation complète dès que le DOM est prêt
+        function initApp() {
+            initSpaVideoCanvas();
+
+            const dateInput = document.getElementById('client-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+
+            // Délégation d'événements pour les onglets de catégories
+            const tabsContainer = document.getElementById('category-tabs');
+            if (tabsContainer) {
+                tabsContainer.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.cat-btn');
+                    if (btn && btn.dataset.category) {
+                        filterServices(btn.dataset.category);
+                    }
+                });
+            }
+
+            // Recherche instantanée
+            const searchInput = document.getElementById('service-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    renderCatalog();
+                });
+            }
+
+            // Délégation d'événements sur la grille tarifaire (clic sur "+ Sélectionner" ou aperçu du soin)
+            const servicesContainer = document.getElementById('services-container');
+            if (servicesContainer) {
+                servicesContainer.addEventListener('click', (e) => {
+                    const selectBtn = e.target.closest('[data-action="toggle-select"]');
+                    if (selectBtn) {
+                        e.stopPropagation();
+                        toggleService(selectBtn.dataset.id);
+                        return;
+                    }
+                    if (e.target.closest('a')) {
+                        return;
+                    }
+                    const row = e.target.closest('.service-row');
+                    if (row && row.dataset.serviceId) {
+                        openServiceDetailModal(row.dataset.serviceId);
+                    }
+                });
+            }
+
+            // Menu mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Affichage immédiat des 35 prestations
+            renderCatalog();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
