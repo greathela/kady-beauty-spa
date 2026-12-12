@@ -784,16 +784,46 @@
                     </div>
                 </div>
 
-                <!-- Carte Google Maps Intégrée -->
+                <!-- Bloc Localisation Sans Erreur d'Iframe Maps -->
                 <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-sm border border-rose-petal bg-white flex flex-col min-h-[380px]">
-                    <iframe 
-                        title="Carte localisation KADY BEAUTY & SPA Adétikopé"
-                        src="https://www.google.com/maps?q=Adetikope,+Lome,+Togo&output=embed" 
-                        class="w-full h-full min-h-[320px] border-0 flex-1" 
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                    <div class="relative flex-1 min-h-[320px] bg-gradient-to-br from-rose-blush via-rose-soft to-rose-petal/60 p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+                        <div class="relative z-10 flex items-center justify-between gap-3">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-plum text-xs font-bold border border-rose-petal shadow-sm">
+                                <i class="fa-solid fa-location-dot text-rose-vibrant"></i>
+                                <span>Repère d'accès • Lomé, Togo</span>
+                            </span>
+                            <span class="text-xs font-semibold text-plum-muted">Ouvert 7j/7</span>
+                        </div>
+
+                        <div class="relative z-10 my-auto py-6">
+                            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-rose-petal shadow-sm max-w-xl">
+                                <h3 class="font-serif text-2xl font-bold text-plum mb-2">KADY BEAUTY & SPA</h3>
+                                <p class="text-sm text-plum-muted leading-relaxed mb-4">
+                                    Adétikopé, derrière la FUCEC sur le bloc de Moov Africa, Lomé.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <a href="https://maps.app.goo.gl/Dbkh2aQQUPmPwVFF6?g_st=ac"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl rose-btn-gradient text-white font-bold text-xs sm:text-sm shadow-md hover:brightness-110 transition-all">
+                                        <i class="fa-solid fa-map-location-dot"></i>
+                                        <span>Voir sur Google Maps</span>
+                                    </a>
+                                    <a href="https://wa.me/22898073271?text=Bonjour%20KADY%20BEAUTY%20%26%20SPA%2C%20pouvez-vous%20me%20partager%20votre%20position%20%C3%A0%20Ad%C3%A9tikop%C3%A9%20%3F"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-soft hover:bg-rose-petal text-plum font-bold text-xs sm:text-sm border border-rose-petal transition-all">
+                                        <i class="fa-brands fa-whatsapp text-[#25D366] text-base"></i>
+                                        <span>Demander la localisation</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 text-xs text-plum-muted flex flex-wrap items-center justify-between gap-2">
+                            <span><i class="fa-solid fa-circle-info text-rose-vibrant mr-1"></i> Carte externe ouverte dans un nouvel onglet pour éviter tout blocage d'affichage.</span>
+                        </div>
+                    </div>
                     <div class="p-4 bg-plum text-rose-blush flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                         <span><i class="fa-solid fa-map-pin text-rose-glow mr-1.5"></i> Adétikopé, derrière la FUCEC sur le bloc de Moov Africa</span>
                         <a href="https://maps.app.goo.gl/Dbkh2aQQUPmPwVFF6?g_st=ac" target="_blank" rel="noopener noreferrer" class="text-rose-glow font-semibold underline hover:text-white">
@@ -1091,8 +1121,8 @@
                 title: "Soin de Visage",
                 icon: "fa-sparkles",
                 items: [
-                    { id: "v1", name: "Soins du visage clarifiant", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80", note: "Nettoyage profond et éclat immédiat du teint." },
-                    { id: "v2", name: "Soins du visage anti acné", priceDisplay: "18 000 F", priceValue: 18000, image: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80", note: "Purification ciblée, vapeur douce et apaisement." },
+                    { id: "v1", name: "Soins du visage clarifiant", priceDisplay: "18 000 F", priceValue: 18000, image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80", note: "Nettoyage profond et éclat immédiat du teint." },
+                    { id: "v2", name: "Soins du visage anti acné", priceDisplay: "20 000 F / 25 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80", note: "Purification ciblée, vapeur douce et apaisement." },
                     { id: "v3", name: "Soins du visage anti âge", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80", note: "Modelage liftant et hydratation intense repulpante." },
                     { id: "v4", name: "Dermaplaning", priceDisplay: "10 000 F", priceValue: 10000, image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80", note: "Exfoliation mécanique douce pour une peau ultra lisse." },
                     { id: "v5", name: "Micronneedling", priceDisplay: "25 000 F", priceValue: 25000, image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80", note: "Stimulation cellulaire et atténuation des imperfections." }
@@ -1106,7 +1136,7 @@
                 items: [
                     { id: "g1", name: "Gommage clarifiant", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80", note: "Exfoliation corporelle complète pour une peau satinée." },
                     { id: "g2", name: "Gommage éclaircissant", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80", note: "Soin corporel illuminateur et nourrissant." },
-                    { id: "g3", name: "Sauna", priceDisplay: "5 000 F", priceValue: 5000, image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=600&q=80", note: "Bain de chaleur purifiant et détente musculaire." }
+                    { id: "g3", name: "Sauna", priceDisplay: "4 000 F", priceValue: 4000, image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=600&q=80", note: "Bain de chaleur purifiant et détente musculaire." }
                 ]
             },
             {
@@ -1153,8 +1183,8 @@
                 icon: "fa-feather",
                 items: [
                     { id: "e1", name: "Épilation aisselles", priceDisplay: "5 000 F", priceValue: 5000, image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80", note: "Épilation douce et rapide suivie d'un soin apaisant." },
-                    { id: "e2", name: "Épilation demi-jambes à la cire", priceDisplay: "10 000 F", priceValue: 10000, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80", note: "Peau douce et nette durablement grâce à notre cire tiède." },
-                    { id: "e3", name: "Épilation bikini", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80", note: "Soin précis dans le respect total de votre confort." }
+                    { id: "e2", name: "Épilation demi-jambes à la cire", priceDisplay: "7 000 F", priceValue: 7000, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80", note: "Peau douce et nette durablement grâce à notre cire tiède." },
+                    { id: "e3", name: "Épilation bikini", priceDisplay: "10 000 F", priceValue: 10000, image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80", note: "Soin précis dans le respect total de votre confort." }
                 ]
             },
             {
@@ -1174,13 +1204,13 @@
                 title: "Peeling & Autres Soins",
                 icon: "fa-gem",
                 items: [
-                    { id: "p1", name: "Peeling chimique", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=600&q=80", note: "Renouvellement cutané et unification du grain de peau." },
+                    { id: "p1", name: "Peeling chimique", priceDisplay: "25 000 F", priceValue: 25000, image: "https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=600&q=80", note: "Renouvellement cutané et unification du grain de peau." },
                     { id: "p2", name: "Peeling aux algues", priceDisplay: "25 000 F", priceValue: 25000, image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80", note: "Soin régénérant naturel riche en minéraux marins." },
-                    { id: "a1", name: "Lipocavitation", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80", note: "Technique minceur par ultrasons pour affiner la silhouette." },
+                    { id: "a1", name: "Lipocavitation", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80", note: "Technique minceur par ultrasons pour affiner la silhouette." },
                     { id: "a2", name: "Maderotherapy", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80", note: "Massage remodelant aux instruments en bois naturel." },
                     { id: "a3", name: "Lifting colombien", priceDisplay: "12 000 F", priceValue: 12000, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80", note: "Soin galbant et tonifiant non invasif par ventouses." },
-                    { id: "a4", name: "Blanchiment dentaire", priceDisplay: "20 000 F", priceValue: 20000, image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80", note: "Éclaircissement esthétique pour un sourire éclatant." },
-                    { id: "a5", name: "Détartrage", priceDisplay: "25 000 F", priceValue: 25000, image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80", note: "Soin d'hygiène et de propreté bucco-dentaire." },
+                    { id: "a4", name: "Blanchiment dentaire", priceDisplay: "22 000 F", priceValue: 22000, image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80", note: "Éclaircissement esthétique pour un sourire éclatant." },
+                    { id: "a5", name: "Détartrage", priceDisplay: "15 000 F", priceValue: 15000, image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80", note: "Soin d'hygiène et de propreté bucco-dentaire." },
                     { id: "a6", name: "Detox", priceDisplay: "7 000 F", priceValue: 7000, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80", note: "Séance purifiante pour éliminer les toxines et revitaliser." }
                 ]
             }
